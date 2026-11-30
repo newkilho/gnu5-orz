@@ -22,20 +22,32 @@ $email_msg = $is_exists_email ? '등록할 이메일이 중복되었습니다.�
     
     <form name="fregisterform" id="fregisterform" action="<?php echo $register_action_url; ?>" onsubmit="return fregisterform_submit(this);" method="POST" autocomplete="off">
 
-        <p><i class="fa fa-check-circle" aria-hidden="true"></i> 회원가입약관 및 개인정보 수집 및 이용의 내용에 동의하셔야 회원가입 하실 수 있습니다.</p>
-
-        <section id="fregister_term">
-            <h2>회원가입약관</h2>
-            <textarea readonly><?php echo get_text($config['cf_stipulation']) ?></textarea>
-            <fieldset class="fregister_agree">
-                <input type="checkbox" name="agree" value="1" id="agree11" class="selec_chk">
-                <label for="agree11"><span></span><b class="sound_only">회원가입약관의 내용에 동의합니다.</b></label>
-            </fieldset>
-        </section>
-
-        <section id="fregister_private" class="fregister_terms">
-            <h2>개인정보 수집 및 이용</h2>
-            <div>
+        <!-- 약관 동의: 흔한 동의 화면 모양 — 맨 위 전체 동의, 줄마다 「항목 *」 + 오른쪽 > 로 전문 팝업(consent_modal.inc.php), 필수를 모두 체크해야 가입 단추가 켜진다 (gnu5-orz) -->
+        <div id="fregister_terms_box" class="tbl_frm01 tbl_wrap register_form_inner">
+            <h2>약관 동의</h2>
+            <ul>
+                <li class="chk_box consent-all">
+                    <input type="checkbox" name="chk_all" id="chk_all" class="selec_chk">
+                    <label for="chk_all"><span></span><b class="sound_only">전체 동의하기</b></label>
+                    <span class="chk_li">전체 동의하기</span>
+                </li>
+                <li class="chk_box">
+                    <div class="consent-line">
+                        <input type="checkbox" name="agree" value="1" id="agree11" class="selec_chk">
+                        <label for="agree11"><span></span><b class="sound_only">회원가입약관 동의 (필수)</b></label>
+                        <span class="chk_li">회원가입약관 동의 <span class="consent-req" aria-hidden="true">*</span></span>
+                        <button type="button" class="js-open-consent" data-title="회원가입약관" data-template="#tpl_stipulation" data-check="#agree11" aria-controls="consentDialog"><i class="fa fa-angle-right" aria-hidden="true"></i><span class="sound_only">자세히보기</span></button>
+                    </div>
+                    <template id="tpl_stipulation"><div class="consent-text"><?php echo get_text($config['cf_stipulation']) ?></div></template>
+                </li>
+                <li class="chk_box">
+                    <div class="consent-line">
+                        <input type="checkbox" name="agree2" value="1" id="agree21" class="selec_chk">
+                        <label for="agree21"><span></span><b class="sound_only">개인정보 수집 및 이용 동의 (필수)</b></label>
+                        <span class="chk_li">개인정보 수집 및 이용 동의 <span class="consent-req" aria-hidden="true">*</span></span>
+                        <button type="button" class="js-open-consent" data-title="개인정보 수집 및 이용" data-template="#tpl_privacy" data-check="#agree21" aria-controls="consentDialog"><i class="fa fa-angle-right" aria-hidden="true"></i><span class="sound_only">자세히보기</span></button>
+                    </div>
+                    <template id="tpl_privacy"><div class="fregister_terms">
                 <table>
                     <caption>개인정보 수집 및 이용</caption>
                     <thead>
@@ -58,17 +70,9 @@ $email_msg = $is_exists_email ? '등록할 이메일이 중복되었습니다.�
                         </tr>
                     </tbody>
                 </table>
-            </div>
-
-            <fieldset class="fregister_agree">
-                <input type="checkbox" name="agree2" value="1" id="agree21" class="selec_chk">
-                <label for="agree21"><span></span><b class="sound_only">개인정보 수집 및 이용의 내용에 동의합니다.</b></label>
-            </fieldset>
-        </section>
-
-        <div id="fregister_chkall" class="chk_all fregister_agree">
-            <input type="checkbox" name="chk_all" id="chk_all" class="selec_chk">
-            <label for="chk_all"><span></span>회원가입 약관에 모두 동의합니다</label>
+                    </div></template>
+                </li>
+            </ul>
         </div>
         <!-- } 회원가입 약관 동의 끝 -->
 
@@ -159,7 +163,7 @@ $email_msg = $is_exists_email ? '등록할 이메일이 중복되었습니다.�
                         <input type="checkbox" name="mb_marketing_agree" value="1" id="reg_mb_marketing_agree" aria-describedby="desc_marketing" <?php echo $member['mb_marketing_agree'] ? 'checked' : ''; ?> class="selec_chk marketing-sync">
                         <label for="reg_mb_marketing_agree"><span></span><b class="sound_only">(선택) 마케팅 목적의 개인정보 수집 및 이용</b></label>
                         <span class="chk_li">(선택) 마케팅 목적의 개인정보 수집 및 이용</span>
-                        <button type="button" class="js-open-consent" data-title="마케팅 목적의 개인정보 수집 및 이용" data-template="#tpl_marketing" data-check="#reg_mb_marketing_agree" aria-controls="consentDialog">자세히보기</button>
+                        <button type="button" class="js-open-consent" data-title="마케팅 목적의 개인정보 수집 및 이용" data-template="#tpl_marketing" data-check="#reg_mb_marketing_agree" aria-controls="consentDialog"><i class="fa fa-angle-right" aria-hidden="true"></i><span class="sound_only">자세히보기</span></button>
                     </div>
                     <input type="hidden" name="mb_marketing_agree_default" value="<?php echo $member['mb_marketing_agree'] ?>">
                     <div id="desc_marketing" class="sound_only">마케팅 목적의 개인정보 수집·이용에 대한 안내입니다. 자세히보기를 눌러 전문을 확인할 수 있습니다.</div>
@@ -178,7 +182,7 @@ $email_msg = $is_exists_email ? '등록할 이메일이 중복되었습니다.�
                         <input type="checkbox" name="mb_promotion_agree" value="1" id="reg_mb_promotion_agree" aria-describedby="desc_promotion" class="selec_chk marketing-sync parent-promo">
                         <label for="reg_mb_promotion_agree"><span></span><b class="sound_only">(선택) 광고성 정보 수신 동의</b></label>
                         <span class="chk_li">(선택) 광고성 정보 수신 동의</span>
-                        <button type="button" class="js-open-consent" data-title="광고성 정보 수신 동의" data-template="#tpl_promotion" data-check="#reg_mb_promotion_agree" data-check-group=".child-promo" aria-controls="consentDialog">자세히보기</button>
+                        <button type="button" class="js-open-consent" data-title="광고성 정보 수신 동의" data-template="#tpl_promotion" data-check="#reg_mb_promotion_agree" data-check-group=".child-promo" aria-controls="consentDialog"><i class="fa fa-angle-right" aria-hidden="true"></i><span class="sound_only">자세히보기</span></button>
                     </div>
                     
                     <div id="desc_promotion" class="sound_only">광고성 정보(이메일/SMS·카카오톡) 수신 동의의 상위 항목입니다. 자세히보기를 눌러 전문을 확인할 수 있습니다.</div>
@@ -228,7 +232,7 @@ $email_msg = $is_exists_email ? '등록할 이메일이 중복되었습니다.�
                         <input type="checkbox" name="mb_thirdparty_agree" value="1" id="reg_mb_thirdparty_agree" aria-describedby="desc_thirdparty" <?php echo $member['mb_thirdparty_agree'] ? 'checked' : ''; ?> class="selec_chk marketing-sync">
                         <label for="reg_mb_thirdparty_agree"><span></span><b class="sound_only">(선택) 개인정보 제3자 제공 동의</b></label>
                         <span class="chk_li">(선택) 개인정보 제3자 제공 동의</span>
-                        <button type="button" class="js-open-consent" data-title="개인정보 제3자 제공 동의" data-template="#tpl_thirdparty" data-check="#reg_mb_thirdparty_agree" aria-controls="consentDialog">자세히보기</button>
+                        <button type="button" class="js-open-consent" data-title="개인정보 제3자 제공 동의" data-template="#tpl_thirdparty" data-check="#reg_mb_thirdparty_agree" aria-controls="consentDialog"><i class="fa fa-angle-right" aria-hidden="true"></i><span class="sound_only">자세히보기</span></button>
                     </div>
                     <input type="hidden" name="mb_thirdparty_agree_default" value="<?php echo $member['mb_thirdparty_agree'] ?>">
                     <div id="desc_thirdparty" class="sound_only">개인정보 제3자 제공 동의에 대한 안내입니다. 자세히보기를 눌러 전문을 확인할 수 있습니다.</div>
@@ -301,14 +305,18 @@ $email_msg = $is_exists_email ? '등록할 이메일이 중복되었습니다.�
 
 <script>
     $(function() {
-        // 모두선택
-        $("input[name=chk_all]").click(function() {
-            if ($(this).prop('checked')) {
-                $("input[name^=agree]").prop('checked', true);
-            } else {
-                $("input[name^=agree]").prop("checked", false);
-            }
+        // 전체 동의 ↔ 필수 약관, 필수를 모두 체크해야 가입 단추가 켜진다 (gnu5-orz)
+        function sync_agree() {
+            var all = $("input[name^=agree]:not(:checked)").length === 0;
+            $("#chk_all").prop("checked", all);
+            $("#btn_submit").prop("disabled", !all);
+        }
+        $("#chk_all").on("change", function() {
+            $("input[name^=agree]").prop("checked", this.checked);
+            sync_agree();
         });
+        $("input[name^=agree]").on("change", sync_agree);
+        sync_agree();
 
         $("#reg_zip_find").css("display", "inline-block");
         var pageTypeParam = "pageType=register";

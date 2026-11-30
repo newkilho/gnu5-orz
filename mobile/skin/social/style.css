@@ -229,3 +229,12 @@ box-shadow:0 0 10px rgba(0, 0, 0,0.8)}
 .sns-wrap-over .sns-apple {background:url('./img/sns_apple_s.png') no-repeat}
 #sns_login .sns-apple {background-color:#000;background-position:5px 5px;border-bottom:1px solid #000}
 #sns_register .sns-apple {background-color:#000;background-position:0 0}
+
+/* 약관 동의 — 흔한 동의 화면 모양: 전체 동의 아래 구분선, 「항목 *」(빨간 *), 줄 오른쪽 > 로 전문 팝업 (gnu5-orz) */
+#fregisterform .consent-line {align-items:center}
+#fregisterform .consent-all {padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid #e5e9f0;font-weight:bold}
+#fregisterform .consent-req {color:#e5484d;margin-left:2px;font-weight:bold}
+#fregisterform .js-open-consent {flex:0 0 auto;margin-left:auto;padding:0 6px;font-size:18px;line-height:1;color:#999;text-decoration:none}
+#fregisterform .js-open-consent:hover {color:#333}
+#fregisterform .btn_submit:disabled {opacity:.45;cursor:not-allowed}
+.cd-body .consent-text {white-space:pre-line}
