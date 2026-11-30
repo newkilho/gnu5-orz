@@ -39,6 +39,7 @@
 | `plugin/editor/smarteditor2/SmartEditor2Skin_en_US.html`, `_zh_CN.html`, `_zh_TW.html` | 화면 구조 | 그누보드가 기본 화면과 `_ja_JP.html`에 넣은 것(사진첨부 스크립트·사진 버튼, 목록·들여쓰기 '더보기' 묶음, 버전 숨김)을 똑같이 옮김 | 원본의 언어별 화면에는 사진 업로드가 없었다 |
 | `adm/i18n.php`, `adm/i18n_update.php` | 새 파일 | 관리자 → 환경설정 → 다국어 문구 (메뉴는 `extend/`의 `admin_menu` 훅) | 번역 수정·DB 문구 번역. 저장은 `data/lang/<언어>.php` |
 | `bbs/visit_insert.inc.php` | 방문자 INSERT 성공 뒤 합계 갱신 | visit_sum·`cf_visit` 갱신을 `data/cache/visit_sum.stamp`가 60초 지났을 때 `GET_LOCK`을 얻은 한 요청만 한다. 합계는 오늘·어제 g5_visit 행 수를 `GREATEST`로 넣는다 | 원본은 새 방문자마다 날짜 행 UPDATE·SELECT 4개·config UPDATE를 해서, 쿠키 없는 봇이 몰리면 모든 요청이 그 한 행의 잠금에 줄을 섰다(2026-11-22 kilho 게시판 정체). `common.php`가 바로 include 하고 훅이 없어 `extend/`로 못 바꾼다 |
+| `plugin/social/Hybrid/Providers/Apple.php`(새 파일), `plugin/social/index.php` 맨 앞, `plugin/social/includes/functions.php`(`social_extends_get_keys()` Apple · `social_apple_config()` 새 함수 · `social_get_provider_service_name()` apple), `adm/config_form.php`·`config_form_update.php`(애플 칸 · 저장), `skin/social`·`mobile/skin/social`(로그인·가입·아웃로그인 단추, `style.css` 끝, `img/sns_apple_s.png`) | 애플 로그인 추가 | 애플 Sign in with Apple. 설정은 g5_config 열을 늘리지 않고 `data/social_apple.php`(Services ID · Team ID · Key ID · .p8 개인 키, 0640)에 관리자 환경설정이 쓴다. 콜백 주소 `/plugin/social/?hauth.done=apple`. 애플은 콜백을 교차 사이트 POST(form_post)로 보내 세션 쿠키가 오지 않으므로 `index.php`가 세션을 열기 전에 같은 주소 GET 으로 303 되돌린다. client_secret 은 .p8 로 ES256 JWT 를 그때그때 만들고, id_token 은 애플 토큰 주소에서 직접 받으므로 iss·aud·exp 만 본다. 이름은 처음 동의 때만 온다 | 원본 그누보드에 애플 로그인이 없고, DB 마이그레이션 없이 붙이려고 |
 
 ### 원본 업데이트를 받을 때
 

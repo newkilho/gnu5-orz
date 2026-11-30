@@ -989,6 +989,14 @@ if ($config['cf_sms_use'] && $config['cf_icode_id'] && $config['cf_icode_pw']) {
                                     <p><?php echo get_social_callbackurl('payco', false, true); ?></p>
                                 </div>
                             </div>
+                            <div class="explain_box">
+                                <input type="checkbox" name="cf_social_servicelist[]" id="check_social_apple" value="apple" <?php echo option_array_checked('apple', $config['cf_social_servicelist']); ?>>
+                                <label for="check_social_apple">애플 로그인을 사용합니다</label>
+                                <div>
+                                    <h3>애플 Return URL (Services ID 의 Sign in with Apple 설정)</h3>
+                                    <p><?php echo get_social_callbackurl('apple'); ?></p>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                     <tr>
@@ -1061,6 +1069,28 @@ if ($config['cf_sms_use'] && $config['cf_icode_id'] && $config['cf_icode_pw']) {
                         <th scope="row"><label for="cf_payco_secret">페이코 Secret</label></th>
                         <td>
                             <input type="text" name="cf_payco_secret" value="<?php echo get_sanitize_input($config['cf_payco_secret']); ?>" id="cf_payco_secret" class="frm_input" size="45">
+                        </td>
+                    </tr>
+                    <?php $apple_cf = function_exists('social_apple_config') ? social_apple_config() : array('client_id' => '', 'team_id' => '', 'key_id' => '', 'private_key' => ''); // gnu5-orz: data/social_apple.php ?>
+                    <tr>
+                        <th scope="row"><label for="apple_client_id">애플 Services ID</label></th>
+                        <td>
+                            <input type="text" name="apple_client_id" value="<?php echo get_sanitize_input($apple_cf['client_id']); ?>" id="apple_client_id" class="frm_input" size="40"> <a href="https://developer.apple.com/account/resources/identifiers/list/serviceId" target="_blank" class="btn_frmline">앱 등록하기</a>
+                        </td>
+                        <th scope="row"><label for="apple_team_id">애플 Team ID</label></th>
+                        <td>
+                            <input type="text" name="apple_team_id" value="<?php echo get_sanitize_input($apple_cf['team_id']); ?>" id="apple_team_id" class="frm_input" size="20">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="apple_key_id">애플 Key ID</label></th>
+                        <td>
+                            <input type="text" name="apple_key_id" value="<?php echo get_sanitize_input($apple_cf['key_id']); ?>" id="apple_key_id" class="frm_input" size="20">
+                        </td>
+                        <th scope="row"><label for="apple_private_key">애플 개인 키 (.p8)</label></th>
+                        <td>
+                            <?php echo help($apple_cf['private_key'] !== '' ? '저장되어 있습니다. 바꿀 때만 새 키 내용을 붙여 넣으세요.' : '.p8 파일 내용(-----BEGIN PRIVATE KEY----- 부터)을 붙여 넣으세요.'); ?>
+                            <textarea name="apple_private_key" id="apple_private_key" rows="4" style="width:100%"></textarea>
                         </td>
                     </tr>
                 </tbody>

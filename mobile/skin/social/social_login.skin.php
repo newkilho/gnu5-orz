@@ -56,6 +56,12 @@ add_stylesheet('<link rel="stylesheet" href="'.get_social_skin_url().'/style.css
             <span class="txt">페이코<i> 로그인</i></span>
         </a>
         <?php }     //end if ?>
+        <?php if( social_service_check('apple') ) {     //애플 로그인을 사용한다면 ?>
+        <a href="<?php echo $self_url;?>?provider=apple&amp;url=<?php echo $urlencode;?>" class="sns-icon social_link sns-apple" title="애플">
+            <span class="ico"></span>
+            <span class="txt">애플<i> 로그인</i></span>
+        </a>
+        <?php }     //end if ?>
 
         <?php if( G5_SOCIAL_USE_POPUP && !$social_pop_once ){
         $social_pop_once = true;

@@ -223,3 +223,9 @@ box-shadow:0 0 10px rgba(0, 0, 0,0.8)}
 .mbskin .btn_group_trigger .btn_submit_trigger {display:inline-block;height:45px;line-height:45px;color:#fff;padding:0 30px;font-weight:bold;font-size:1.083em;background:#253dbe}
 
 .mbskin .member_connect {margin-top:50px}
+/* 애플 로그인 (gnu5-orz) */
+.sns-wrap-reg .sns-apple {border-color:#000}
+.sns-wrap-reg .sns-apple .ico {background:url('./img/sns_apple_s.png') no-repeat center center;background-size:100% 100%}
+.sns-wrap-over .sns-apple {background:url('./img/sns_apple_s.png') no-repeat}
+#sns_login .sns-apple {background-color:#000;background-position:5px 5px;border-bottom:1px solid #000}
+#sns_register .sns-apple {background-color:#000;background-position:0 0}

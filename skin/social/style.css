@@ -211,3 +211,9 @@ html.remodal-is-locked {overflow-y:scroll !important}
 @media only screen and (min-width:641px) {
 	#sns-link-pnl.remodal {max-width:400px;padding:50px}
 }
+/* 애플 로그인 (gnu5-orz) */
+.sns-wrap-reg .sns-apple {border-color:#000}
+.sns-wrap-reg .sns-apple .ico {background:url('./img/sns_apple_s.png') no-repeat center center;background-size:100% 100%}
+.sns-wrap-over .sns-apple {background:url('./img/sns_apple_s.png') no-repeat}
+#sns_login .sns-apple {background-color:#000;background-position:5px 5px;border-bottom:1px solid #000}
+#sns_register .sns-apple {background-color:#000;background-position:0 0}

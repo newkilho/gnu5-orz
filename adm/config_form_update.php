@@ -405,4 +405,22 @@ run_event('admin_config_form_update');
 
 update_rewrite_rules();
 
+// 애플 로그인 설정 (gnu5-orz) — g5_config 열을 늘리지 않고 data/social_apple.php 에. 개인 키는 새로 붙여 넣을 때만 바꾼다
+if (isset($_POST['apple_client_id']) && function_exists('social_apple_config')) {
+    $apple_cf = social_apple_config();
+    foreach (array('client_id', 'team_id', 'key_id') as $k) {
+        $apple_cf[$k] = preg_replace('/[^A-Za-z0-9._-]/', '', stripslashes((string) $_POST['apple_'.$k]));
+    }
+    $apple_key = trim(str_replace("\r", '', stripslashes((string) ($_POST['apple_private_key'] ?? ''))));
+    if ($apple_key !== '') {
+        if (!openssl_pkey_get_private($apple_key)) alert('애플 개인 키(.p8) 내용이 올바르지 않습니다.', './config_form.php');
+        $apple_cf['private_key'] = $apple_key;
+    }
+    $apple_file = G5_DATA_PATH.'/social_apple.php';
+    if (file_put_contents($apple_file, "<?php\nif (!defined('_GNUBOARD_')) exit;\nreturn ".var_export($apple_cf, true).";\n", LOCK_EX) === false) {
+        alert('data/social_apple.php 를 쓸 수 없습니다. data 폴더 권한을 확인하세요.', './config_form.php');
+    }
+    @chmod($apple_file, 0640); // 개인 키라 다른 계정이 못 읽게
+}
+
 goto_url('./config_form.php', false);

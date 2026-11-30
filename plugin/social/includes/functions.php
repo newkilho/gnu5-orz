@@ -357,9 +357,34 @@ function social_extends_get_keys($provider){
                     "redirect_uri" => get_social_callbackurl('payco'),
                     "trustForwarded" => false
                 );
+
+        // Apple (gnu5-orz) — 설정은 g5_config 열이 아니라 data/social_apple.php
+        $apple = social_apple_config();
+        $r['Apple'] = array(
+                    "enabled" => option_array_checked('apple', $config['cf_social_servicelist']) ? true : false,
+                    "keys" => array("id" => $apple['client_id'], "secret" => ''),
+                    "team_id" => $apple['team_id'],
+                    "key_id" => $apple['key_id'],
+                    "private_key" => $apple['private_key'],
+                    "redirect_uri" => get_social_callbackurl('apple'),
+                );
     }
 
     return isset($r[$provider]) ? $r[$provider] : array();
+}
+
+// 애플 로그인 설정 (gnu5-orz) — DB 열을 늘리지 않으려고 data/social_apple.php 에 둔다(관리자 > 환경설정에서 저장)
+function social_apple_config(){
+    static $c = null;
+    if ($c === null) {
+        $file = G5_DATA_PATH.'/social_apple.php';
+        $v = is_file($file) ? include($file) : array();
+        $c = array();
+        foreach (array('client_id', 'team_id', 'key_id', 'private_key') as $k) {
+            $c[$k] = (is_array($v) && isset($v[$k])) ? (string) $v[$k] : '';
+        }
+    }
+    return $c;
 }
 
 function social_escape_request($request){
@@ -925,6 +950,7 @@ function social_get_provider_service_name($provider='', $all=''){
         'google'    =>  __('구글'),
         'twitter'  =>  __('트위터'),
         'payco'  =>  __('페이코'),
+        'apple'  =>  __('애플'),
         );
 
     if( $all ){
