@@ -815,6 +815,7 @@ Bed serveradministratoren om at tillade exec, eller opsæt tjenestecertifikat og
 '구글' => 'Google',
 '트위터' => 'Twitter',
 '페이코' => 'PAYCO',
+'애플' => 'Apple',
 
 // plugin/social/includes/loading.php
 '{1} 에 연결중입니다. 잠시만 기다려주세요.' => 'Forbinder til {1}. Vent venligst.',

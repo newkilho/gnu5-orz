@@ -815,6 +815,7 @@ Demandez à l’administrateur du serveur d’autoriser exec, ou configurez le c
 '구글' => 'Google',
 '트위터' => 'Twitter',
 '페이코' => 'PAYCO',
+'애플' => 'Apple',
 
 // plugin/social/includes/loading.php
 '{1} 에 연결중입니다. 잠시만 기다려주세요.' => 'Connexion à {1} en cours. Veuillez patienter.',

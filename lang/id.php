@@ -815,6 +815,7 @@ Minta administrator server untuk mengizinkan exec, atau atur sertifikat layanan 
 '구글' => 'Google',
 '트위터' => 'X (Twitter)',
 '페이코' => 'PAYCO',
+'애플' => 'Apple',
 
 // plugin/social/includes/loading.php
 '{1} 에 연결중입니다. 잠시만 기다려주세요.' => 'Menghubungkan ke {1}. Mohon tunggu sebentar.',

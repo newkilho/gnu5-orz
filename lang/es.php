@@ -815,6 +815,7 @@ Pida al administrador del servidor que permita exec, o configure el certificado 
 '구글' => 'Google',
 '트위터' => 'Twitter',
 '페이코' => 'PAYCO',
+'애플' => 'Apple',
 
 // plugin/social/includes/loading.php
 '{1} 에 연결중입니다. 잠시만 기다려주세요.' => 'Conectando con {1}. Espere un momento.',

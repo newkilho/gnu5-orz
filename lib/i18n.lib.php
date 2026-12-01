@@ -180,7 +180,7 @@ function kh_langs()
         'zh-hans' => '简体中文', 'zh-hant' => '繁體中文', 'nl' => 'Nederlands', 'sv' => 'Svenska', 'da' => 'Dansk',
         'nb' => 'Norsk bokmål', 'es' => 'Español', 'it' => 'Italiano', 'pt-br' => 'Português (Brasil)',
         'pt-pt' => 'Português (Portugal)', 'ar' => 'العربية', 'pl' => 'Polski', 'tr' => 'Türkçe',
-        'id' => 'Bahasa Indonesia', 'vi' => 'Tiếng Việt', 'hi' => 'हिन्दी',
+        'id' => 'Bahasa Indonesia', 'vi' => 'Tiếng Việt', 'hi' => 'हिन्दी', 'ru' => 'Русский',
     );
 }
 

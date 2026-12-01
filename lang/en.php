@@ -815,6 +815,7 @@ Ask your server administrator to allow the exec function, or set up the service 
 '구글' => 'Google',
 '트위터' => 'Twitter',
 '페이코' => 'PAYCO',
+'애플' => 'Apple',
 
 // plugin/social/includes/loading.php
 '{1} 에 연결중입니다. 잠시만 기다려주세요.' => 'Connecting to {1}. Please wait.',
